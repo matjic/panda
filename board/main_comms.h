@@ -57,7 +57,12 @@ static int get_health_pkt(void *dat) {
   float temperature_encoded = (CLAMP(dts_get_temperature(), -40.0f, 214.5f) + 40.0f) + 0.5f;
   health->temperature_pkt = (uint8_t)temperature_encoded;
 
-  health->controls_allowed_sp_pkt = (uint8_t)(((safety.controls_allowed || safety.controls_allowed_lateral) ? 1U : 0U) | (safety.controls_allowed ? 2U : 0U));
+  #ifdef SAFETY_HAS_SUBARU_OUTBACK_LKAS
+    const bool directional = safety_setup.subaru_outback_lkas && safety.m_mads_state.system_enabled;
+  #else
+    const bool directional = false;
+  #endif
+  health->controls_allowed_sp_pkt = health_controls_allowed_sp(safety.controls_allowed, safety.controls_allowed_lateral, directional);
 
   return sizeof(*health);
 }

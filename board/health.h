@@ -11,6 +11,18 @@
 #define HEALTH_FLAG_HARDFAULT_RESET          ((uint16_t)1U << 8)
 #define HEALTH_FLAG_HEARTBEAT_DISABLED       ((uint16_t)1U << 9)
 
+// controls_allowed_sp_pkt
+#define HEALTH_SP_LATERAL                    (1U << 0)
+#define HEALTH_SP_LONGITUDINAL               (1U << 1)
+#define HEALTH_SP_OUTBACK_MADS_LATERAL       (1U << 2)
+
+static inline uint8_t health_controls_allowed_sp(bool controls_allowed, bool lateral_allowed, bool directional) {
+  const bool lateral = lateral_allowed || (!directional && controls_allowed);
+  return (uint8_t)((lateral ? HEALTH_SP_LATERAL : 0U) |
+                   (controls_allowed ? HEALTH_SP_LONGITUDINAL : 0U) |
+                   ((directional && lateral_allowed) ? HEALTH_SP_OUTBACK_MADS_LATERAL : 0U));
+}
+
 struct __attribute__((packed)) health_t {
   uint32_t uptime_pkt;
   uint16_t voltage_pkt;
