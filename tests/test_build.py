@@ -26,7 +26,7 @@ class TestHealth(unittest.TestCase):
         #include "board/health.h"
         int main(void) {
           // Rows are legacy and directional. Columns are neither, ACC, lateral, both.
-          const uint8_t expected[2][4] = {{0, 3, 1, 3}, {0, 2, 5, 7}};
+          const uint8_t expected[2][4] = {{0, 3, 1, 3}, {0, 3, 5, 7}};
           for (int mode = 0; mode < 2; ++mode) {
             for (int state = 0; state < 4; ++state) {
               if (health_controls_allowed_sp(state & 1, state & 2, mode) != expected[mode][state]) return 1;

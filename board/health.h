@@ -17,7 +17,8 @@
 #define HEALTH_SP_OUTBACK_MADS_LATERAL       (1U << 2)
 
 static inline uint8_t health_controls_allowed_sp(bool controls_allowed, bool lateral_allowed, bool directional) {
-  const bool lateral = lateral_allowed || (!directional && controls_allowed);
+  // Keep both upstream bits intact. Only bit 2 carries the independent MADS grant.
+  const bool lateral = lateral_allowed || controls_allowed;
   return (uint8_t)((lateral ? HEALTH_SP_LATERAL : 0U) |
                    (controls_allowed ? HEALTH_SP_LONGITUDINAL : 0U) |
                    ((directional && lateral_allowed) ? HEALTH_SP_OUTBACK_MADS_LATERAL : 0U));

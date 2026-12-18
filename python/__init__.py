@@ -560,6 +560,7 @@ class Panda:
       "temperature": a[20] - 40.0,
       "controls_allowed_lateral": a[21] & 1,
       "controls_allowed_longitudinal": (a[21] >> 1) & 1,
+      "outback_mads_lateral": (a[21] >> 2) & 1,
     }
 
   @ensure_health_packet_version
